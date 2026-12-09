@@ -51,11 +51,13 @@ Where:
 ```
 PID-Line-Follower-Robot/
 ├── firmware/
-│   ├── 8IR_MUX_PID_Part-06.ino    # Main firmware entry point and execution loop
-│   ├── PID_Controller.ino         # Closed-loop PID error calculation & tuning
-│   ├── 8IR_sensor_reading.ino     # Multiplexed sensor ADC polling and calibration
-│   ├── motor.ino                  # Dual H-Bridge PWM motor actuation
-│   └── Turns.ino                  # Special condition logic (T-junctions, 90° bends, stops)
+│   ├── 8IR_MUX_PID_Turns/            # The sketch that builds: open this one
+│   │   ├── 8IR_MUX_PID_Turns.ino     # Entry point: calibration, PID loop, turn handling
+│   │   ├── PID_Controller.ino        # PID error and motor correction, side calibration
+│   │   ├── read_sensor.ino           # Multiplexed 8-IR sensor reading
+│   │   ├── motor.ino                 # Dual H-bridge PWM motor actuation
+│   │   └── Turns.ino                 # Turns and hard stop
+│   └── earlier_stages/               # Step-by-step and incomplete sketches (do not build, see its README)
 ├── hardware/
 │   └── Circuit-Diagram.jpg        # Complete schematic wiring diagram
 └── docs/                          # Pin mapping and calibration notes
@@ -78,8 +80,8 @@ PID-Line-Follower-Robot/
 
 ## 🚀 Calibration & Flashing
 
-1. Open [`firmware/8IR_MUX_PID_Part-06.ino`](firmware/8IR_MUX_PID_Part-06.ino) in the Arduino IDE.
-2. Ensure all modular files in `firmware/` are kept in the same sketch folder.
+1. Open [`firmware/8IR_MUX_PID_Turns/8IR_MUX_PID_Turns.ino`](firmware/8IR_MUX_PID_Turns/8IR_MUX_PID_Turns.ino) in the Arduino IDE; the four helper tabs open with it.
+2. Board: **Arduino Nano** (ATmega328P). Checked with arduino-cli: it compiles to 6,362 bytes (20% of flash). It has not been re-tested on the robot since the files were reorganised.
 3. Calibrate black/white surface thresholds by reading raw values via `read_sensor.ino`.
 4. Tune $K_p$, $K_i$, and $K_d$ gains iteratively using the serial monitor:
    - Start with $K_i = 0$ and $K_d = 0$. Increase $K_p$ until the robot follows the line with slight oscillation.
@@ -90,3 +92,9 @@ PID-Line-Follower-Robot/
 
 ## 📄 License
 This project is open-source under the [MIT License](LICENSE).
+
+## Credits
+
+The firmware follows the 8-IR multiplexer line-follower tutorial series by **Robotech Innovator** (Aslam Hossain); their header is kept in `8IR_MUX_PID_Turns.ino`. The MIT license in this repository covers our own additions, not their code.
+
+The original line-follower design and code are theirs, not ours. In December 2025 we wrote to the creator, offering full credit, to ask about representing this line follower at IIT Bombay Techfest 2025–26 (Meshmerize). Our part is preparing and running the robot for that event, this documentation, and the firmware layout in this repository.
