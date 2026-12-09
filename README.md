@@ -125,7 +125,8 @@ Every assumption (sensor pitch, wheel base, top speed, motor lag, loop time) sit
 PID-Line-Follower-Robot/
 ├── firmware/
 │   ├── 8IR_MUX_PID_Turns/     ← the sketch to build (entry, PD controller, sensors, motors, corners)
-│   └── earlier_stages/        ← step-by-step sketches from the tutorial series, kept for learning
+│   └── earlier_stages/        ← main tabs of the tutorial's earlier steps, for reading only:
+│                                 their helper tabs were not kept, so they do not compile on their own
 ├── simulation/
 │   └── line_follower_sim.py   ← top-down simulator of the same control law
 ├── hardware/                  ← circuit and motor wiring diagrams
