@@ -96,3 +96,5 @@ This project is open-source under the [MIT License](LICENSE).
 ## Credits
 
 The firmware follows the 8-IR multiplexer line-follower tutorial series by **Robotech Innovator** (Aslam Hossain); their header is kept in `8IR_MUX_PID_Turns.ino`. The MIT license in this repository covers our own additions, not their code.
+
+The original line-follower design and code are theirs, not ours. In December 2025 we wrote to the creator, offering full credit, to ask about representing this line follower at IIT Bombay Techfest 2025–26 (Meshmerize). Our part is preparing and running the robot for that event, this documentation, and the firmware layout in this repository.
