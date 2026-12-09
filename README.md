@@ -51,11 +51,13 @@ Where:
 ```
 PID-Line-Follower-Robot/
 ├── firmware/
-│   ├── 8IR_MUX_PID_Part-06.ino    # Main firmware entry point and execution loop
-│   ├── PID_Controller.ino         # Closed-loop PID error calculation & tuning
-│   ├── 8IR_sensor_reading.ino     # Multiplexed sensor ADC polling and calibration
-│   ├── motor.ino                  # Dual H-Bridge PWM motor actuation
-│   └── Turns.ino                  # Special condition logic (T-junctions, 90° bends, stops)
+│   ├── 8IR_MUX_PID_Part-06/          # Main sketch: open this one
+│   │   ├── 8IR_MUX_PID_Part-06.ino   # Entry point and execution loop
+│   │   ├── PID_Controller.ino        # Closed-loop PID error calculation & tuning
+│   │   ├── read_sensor.ino           # Multiplexed sensor reading
+│   │   ├── motor.ino                 # Dual H-bridge PWM motor actuation
+│   │   └── Turns.ino                 # Turns and stops (T-junctions, 90° bends)
+│   └── earlier_stages/               # Step-by-step sketches from the build
 ├── hardware/
 │   └── Circuit-Diagram.jpg        # Complete schematic wiring diagram
 └── docs/                          # Pin mapping and calibration notes
