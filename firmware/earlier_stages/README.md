@@ -1,6 +1,12 @@
-# Earlier stages
+# Earlier and incomplete sketches
 
-These are the step-by-step sketches written while building the robot: sensor reading, motor test, first PID loop, PID with turns.
-Each one calls helper functions (`motor()`, `read_black_line()`, `PID_Controller()` and so on) that live in
-[`../8IR_MUX_PID_Part-06/`](../8IR_MUX_PID_Part-06/). To build one, copy the four helper files
-(`PID_Controller.ino`, `Turns.ino`, `motor.ino`, `read_sensor.ino`) into its folder first.
+Compiled for Arduino Nano (arduino:avr 1.8.8, arduino-cli 1.6.0) on 9 Dec 2026. **None of these builds as it stands.**
+
+| Sketch | Why it does not build |
+|---|---|
+| `8IR_sensor_reading` | calls `read_black_line()`; the only copy (in `../8IR_MUX_PID_Turns/`) expects globals this sketch does not declare |
+| `8IR_MUX_Motor` | same, plus `motor()` |
+| `8IR_MUX_PID_Algorithm` | the helper `PID_Controller()` uses `direction`, `led` and `delay_before_turn`, which this sketch does not declare |
+| `8IR_MUX_PID_Part-06` | calls `distance()` and `stop()`, which are not anywhere in this repository |
+
+They are kept as the step-by-step history of the build. Use [`../8IR_MUX_PID_Turns/`](../8IR_MUX_PID_Turns/) to flash the robot.
