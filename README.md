@@ -78,8 +78,8 @@ PID-Line-Follower-Robot/
 
 ## 🚀 Calibration & Flashing
 
-1. Open [`firmware/8IR_MUX_PID_Part-06.ino`](firmware/8IR_MUX_PID_Part-06.ino) in the Arduino IDE.
-2. Ensure all modular files in `firmware/` are kept in the same sketch folder.
+1. Open [`firmware/8IR_MUX_PID_Part-06/8IR_MUX_PID_Part-06.ino`](firmware/8IR_MUX_PID_Part-06/8IR_MUX_PID_Part-06.ino) in the Arduino IDE.
+2. The IDE opens the helper tabs in that folder with it. (Each `.ino` with its own `setup()`/`loop()` now sits in its own folder, because the IDE compiles every `.ino` in a folder as one sketch.)
 3. Calibrate black/white surface thresholds by reading raw values via `read_sensor.ino`.
 4. Tune $K_p$, $K_i$, and $K_d$ gains iteratively using the serial monitor:
    - Start with $K_i = 0$ and $K_d = 0$. Increase $K_p$ until the robot follows the line with slight oscillation.
