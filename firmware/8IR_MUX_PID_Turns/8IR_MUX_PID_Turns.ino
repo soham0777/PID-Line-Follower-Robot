@@ -79,7 +79,7 @@ void setup() {
   pinMode(right_motor_backward, OUTPUT);
 
   pinMode(left_motor_speed, OUTPUT);
-  pinMode(left_motor_speed, OUTPUT);
+  pinMode(right_motor_speed, OUTPUT);
 }
 
 
