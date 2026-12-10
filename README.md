@@ -18,6 +18,14 @@
 
 ---
 
+## 📸 The real robot
+
+<p align="center">
+<img src="docs/media/robot_top.jpg" width="40%" alt="The built line follower from above: 8-sensor IR bar at the front, Arduino Nano and motor driver on the chassis, yellow gearmotor wheels, Techfest card on top">
+<img src="docs/media/robot_front.jpg" width="40%" alt="The built line follower from the front, with the IR sensor bar LEDs lit and the Techfest card on the chassis">
+<br><sub>Our build of Robotech Innovator's design, prepared for Meshmerize at IIT Bombay Techfest 2025–26. Our own photos.</sub>
+</p>
+
 ## 🧭 At a glance
 
 | | |
